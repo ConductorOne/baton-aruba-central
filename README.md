@@ -4,7 +4,7 @@
 
 `baton-aruba-central` is a connector for ArubaCentral built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the ArubaCentral API, to sync data about users, roles and groups.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Prerequisites
 
@@ -30,14 +30,13 @@ baton resources
 ## docker
 
 ```
-docker run --rm -v $(pwd):/out -e BATON_API_BASE_HOST=api-base-host BATON_ARUBA_CENTRAL_CLIENT_ID=aruba-central-client-id BATON_ARUBA_CENTRAL_CLIENT_SECRET=aruba-central-client-secret BATON_USERNAME=username BATON_PASSWORD=password BATON_CUSTOMER_ID=customer-id ghcr.io/conductorone/baton-aruba-central:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
+docker run --rm -v $(pwd):/out -e BATON_API_BASE_HOST=api-base-host BATON_ARUBA_CENTRAL_CLIENT_ID=aruba-central-client-id BATON_ARUBA_CENTRAL_CLIENT_SECRET=aruba-central-client-secret BATON_USERNAME=username BATON_PASSWORD=password BATON_CUSTOMER_ID=customer-id public.ecr.aws/conductorone/baton-aruba-central:latest -f "/out/sync.c1z"
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-aruba-central/cmd/baton-aruba-central@main
 
 BATON_API_BASE_HOST=api-base-host BATON_ARUBA_CENTRAL_CLIENT_ID=aruba-central-client-id BATON_ARUBA_CENTRAL_CLIENT_SECRET=aruba-central-client-secret BATON_REFRESH_TOKEN=refresh-token BATON_ACCESS_TOKEN=access-token baton-aruba-central
